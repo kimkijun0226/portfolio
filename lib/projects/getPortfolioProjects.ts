@@ -1,5 +1,11 @@
 import { unstable_cache } from "next/cache";
-import { fallbackProjects, projectsIntro, revieProject, type Project } from "@/data/projects";
+import {
+  fallbackProjects,
+  projectsIntro,
+  publishingProject,
+  revieProject,
+  type Project,
+} from "@/data/projects";
 import {
   extractBlockNotePlainText,
   extractBlockNotePortfolioLinks,
@@ -30,6 +36,14 @@ function mapTopicToProject(topic: PortfolioTopicRow): Project | null {
 
   const details = topic.id === revieProject.topicId ? revieProject : null;
   const contentLinks = extractBlockNotePortfolioLinks(topic.content);
+  const liveUrl = topic.live_url ?? contentLinks.liveUrl;
+  const githubUrl = topic.github_url ?? contentLinks.githubUrl;
+  const publishingCopy =
+    topic.title.trim().toLowerCase() === "legacy portfolio" ||
+    liveUrl?.replace(/\/$/, "") === publishingProject.liveUrl.replace(/\/$/, "") ||
+    githubUrl?.replace(/\/$/, "") === publishingProject.githubUrl
+      ? publishingProject
+      : null;
 
   const description =
     topic.summary?.trim() ||
@@ -39,13 +53,13 @@ function mapTopicToProject(topic: PortfolioTopicRow): Project | null {
   return {
     id: `topic-${topic.id}`,
     topicId: topic.id,
-    title: details?.title ?? topic.title,
-    description: details?.description ?? description,
-    tag: topic.portfolio_tag ?? "사이드 프로젝트",
+    title: details?.title ?? publishingCopy?.title ?? topic.title,
+    description: details?.description ?? publishingCopy?.description ?? description,
+    tag: publishingCopy?.tag ?? topic.portfolio_tag ?? "사이드 프로젝트",
     image: details?.image ?? topic.thumbnail ?? undefined,
-    imageAlt: details?.imageAlt ?? details?.title ?? topic.title,
-    liveUrl: topic.live_url ?? contentLinks.liveUrl,
-    githubUrl: topic.github_url ?? contentLinks.githubUrl,
+    imageAlt: details?.imageAlt ?? details?.title ?? publishingCopy?.title ?? topic.title,
+    liveUrl,
+    githubUrl,
     chips: details?.chips ?? topic.portfolio_chips ?? [],
   };
 }

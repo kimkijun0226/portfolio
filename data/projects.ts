@@ -39,6 +39,17 @@ export const revieProject: Project = {
   ],
 };
 
+export const publishingProject = {
+  id: "portfolio-website",
+  title: "웹 퍼블리싱 및 애니메이션 사이트",
+  description:
+    "HTML·CSS·JavaScript로 화면을 직접 퍼블리싱하고, GSAP과 Locomotive Scroll로 스크롤에 반응하는 애니메이션을 구현한 사이트입니다. 가로 스크롤 섹션을 더해 콘텐츠를 스크롤 흐름에 따라 탐색할 수 있도록 구성했습니다.",
+  tag: "인터랙티브 웹",
+  liveUrl: "https://applekimkijun.github.io/kijun-portfolio/",
+  githubUrl: "https://github.com/kimkijun0226/portfolio-website",
+  chips: ["HTML", "CSS", "JavaScript", "React", "GSAP", "Locomotive Scroll"],
+} satisfies Project;
+
 export const fallbackProjects: Project[] = [
   {
     id: "my-page-project",
@@ -76,23 +87,7 @@ export const fallbackProjects: Project[] = [
       "React Navigation",
     ],
   },
-  {
-    id: "portfolio-website",
-    title: "프론트엔드 포트폴리오 사이트",
-    description:
-      "프론트엔드 개발을 처음 배우며 만든 초기 포트폴리오입니다. HTML·CSS·JavaScript로 직접 퍼블리싱하고, GSAP·Locomotive Scroll 같은 라이브러리를 익히기 위해 스크롤 애니메이션과 가로 스크롤 섹션을 실험했습니다. 지금 보면 다소 투박하지만, 그때의 시도들이 이후 작업의 출발점이 되었습니다.",
-    tag: "초기 작업",
-    liveUrl: "https://applekimkijun.github.io/kijun-portfolio/",
-    githubUrl: "https://github.com/kimkijun0226/portfolio-website",
-    chips: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "React",
-      "GSAP",
-      "Locomotive Scroll",
-    ],
-  },
+  publishingProject,
   {
     id: "topic-128",
     topicId: 128,
